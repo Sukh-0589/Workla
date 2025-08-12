@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Download, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import LoginOptions from './LoginOptions';
 
 const Header = ({ isDark, onThemeToggle }) => {
-  const [isMenuOpen, setIsMenuOpen] = React.useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [showLoginOptions, setShowLoginOptions] = useState(false);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-200 dark:border-gray-700">
@@ -23,9 +26,9 @@ const Header = ({ isDark, onThemeToggle }) => {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
-            <a href="#jobs" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
+            <Link to="/jobs" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
               Jobs
-            </a>
+            </Link>
             <a href="#how-it-works" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
               How It Works
             </a>
@@ -40,7 +43,24 @@ const Header = ({ isDark, onThemeToggle }) => {
           {/* Right side */}
           <div className="flex items-center space-x-4">
             <ThemeToggle isDark={isDark} onToggle={onThemeToggle} />
-            <button className="hidden md:flex items-center space-x-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors">
+            <div className="relative">
+              <button 
+                onClick={() => setShowLoginOptions(!showLoginOptions)}
+                className="hidden md:flex items-center space-x-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white px-4 py-2 rounded-lg transition-colors"
+              >
+                <span>Login</span>
+              </button>
+              {showLoginOptions && <LoginOptions onOptionClick={() => setShowLoginOptions(false)} />}
+            </div>
+            <button 
+              onClick={() => {
+                const finalCTA = document.getElementById('final-cta');
+                if (finalCTA) {
+                  finalCTA.scrollIntoView({ behavior: 'smooth' });
+                }
+              }}
+              className="hidden md:flex items-center space-x-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors"
+            >
               <Download className="w-4 h-4" />
               <span>Download App</span>
             </button>
@@ -59,9 +79,9 @@ const Header = ({ isDark, onThemeToggle }) => {
         {isMenuOpen && (
           <div className="md:hidden py-4 border-t border-gray-200 dark:border-gray-700">
             <nav className="flex flex-col space-y-4">
-              <a href="#jobs" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
+              <Link to="/jobs" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
                 Jobs
-              </a>
+              </Link>
               <a href="#how-it-works" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
                 How It Works
               </a>
@@ -71,7 +91,22 @@ const Header = ({ isDark, onThemeToggle }) => {
               <a href="#help" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
                 Help
               </a>
-              <button className="flex items-center justify-center space-x-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors w-full">
+              <Link to="/login/applicant" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
+                Applicant Login
+              </Link>
+              <Link to="/login/employer" className="text-gray-700 dark:text-gray-300 hover:text-primary dark:hover:text-white transition-colors">
+                Employer Login
+              </Link>
+              <button 
+                onClick={() => {
+                  const finalCTA = document.getElementById('final-cta');
+                  if (finalCTA) {
+                    finalCTA.scrollIntoView({ behavior: 'smooth' });
+                  }
+                  setIsMenuOpen(false);
+                }}
+                className="flex items-center justify-center space-x-2 bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg transition-colors w-full"
+              >
                 <Download className="w-4 h-4" />
                 <span>Download App</span>
               </button>
